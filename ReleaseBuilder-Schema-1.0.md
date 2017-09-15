@@ -5,7 +5,7 @@ important for understanding of how other paths are constructed.
 
 ## __ABS_SCRIPT_ROOT
 
-* When script works in [mode `-c`](https://github.com/ihsoft/KSPDev/wiki/ReleaseBuilder#building-via-code)
+* When script works in [mode `-c`](ReleaseBuilder#building-via-code)
   this path is set to a directory where the script is executed from.
 * When script works in mode `-j` or `-J` this path is set to a directory where the settings file is stored.
 
