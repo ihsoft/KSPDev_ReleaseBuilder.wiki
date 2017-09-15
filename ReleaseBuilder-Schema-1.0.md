@@ -28,7 +28,7 @@ _Default_: None.
 Format string which accepts _three_ arguments to construct ZIP archive name. The provided arguments are
 integers: `MAJOR`, `MINOR` and `PATCH`. Returned name must have no file extension.
 
-This setting supports macros resolution (see [macros](#Structure paths)).
+This setting supports macros resolution (see [macros](#structure-paths)).
 
 _Default_: `{PACKAGE_NAME}_v%d.%d.%d`
 
@@ -37,7 +37,7 @@ _Default_: `{PACKAGE_NAME}_v%d.%d.%d`
 Format string which accepts _four_ arguments to construct ZIP archive name. The provided arguments are
 integers: `MAJOR`, `MINOR`, `PATCH` and `BUILD`. Returned name must have no file extension.
 
-This setting supports macros resolution (see [macros](#Structure paths)).
+This setting supports macros resolution (see [macros](#structure-paths)).
 
 _Default_: `{PACKAGE_NAME}_v%d.%d.%d_build%d`
 
@@ -50,7 +50,7 @@ the prefix is silently ignored and the path is still handled as relative.
 
 An executable which will be called to build the project's binaries in release mode.
 
-_Relative to_: [`__ABS_SCRIPT_ROOT`](#__ABS_SCRIPT_ROOT)
+_Relative to_: [`__ABS_SCRIPT_ROOT`](#__abs_script_root)
 
 _Default_: This setting doesn't have default value and ___must___ be initialized to run the script.
 
@@ -59,15 +59,15 @@ _Default_: This setting doesn't have default value and ___must___ be initialized
 Specifies path to the repository root. This path can be either relative or absolute.
 
 A special value is allowed for this setting: `#github`. In this case script assumes that
-[`__ABS_SCRIPT_ROOT`](#__ABS_SCRIPT_ROOT) is located somewhere in a GitHub repository hierarchy. It will
+[`__ABS_SCRIPT_ROOT`](#__abs_script_root) is located somewhere in a GitHub repository hierarchy. It will
 search up to the folder structure until `.git` folder is found. The found parent will become project's
 root. The value of this setting will get updated to match the found path. E.g. if
-[`__ABS_SCRIPT_ROOT`](#__ABS_SCRIPT_ROOT) was `c:\test\a\b\c` and GitHub repository is found at `c:\test\a`
+[`__ABS_SCRIPT_ROOT`](#__abs_script_root) was `c:\test\a\b\c` and GitHub repository is found at `c:\test\a`
 then new value of project root will be `..\..`.
 
 _Root_: As specified in the value. E.g. value `c:\ksp\mods` will set project root to this path.
 
-_Relative to_: [`__ABS_SCRIPT_ROOT`](#__ABS_SCRIPT_ROOT)
+_Relative to_: [`__ABS_SCRIPT_ROOT`](#__abs_script_root)
 
 _Default_: `#github`.
 
