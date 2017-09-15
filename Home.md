@@ -18,7 +18,7 @@ As an example see [configuration for KIS](https://github.com/ihsoft/KIS/blob/mas
 * Ensure your system can execute Python 2.7+ scripts.
   - Get Python downloads from here: https://www.python.org/download/releases/2.7/.
 * Copy release script file
-  [`KspReleaseBuilder.py`](../../tree/master/KspReleaseBuilder.py) into your
+  [`KspReleaseBuilder.py`](../tree/master/KspReleaseBuilder.py) into your
   tool's location. It's usually a location within the mod's repository (e.g. `/Tools`).
 * Prepare shell script that will invoke compiler and build the binary:
   - You may use
