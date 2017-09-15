@@ -22,11 +22,11 @@ As an example see [configuration for KIS](https://github.com/ihsoft/KIS/blob/mas
   tool's location. It's usually a location within the mod's repository (e.g. `/Tools`).
 * Prepare shell script that will invoke compiler and build the binary:
   - You may use
-    [`template_make_binary.cmd`](../../tree/master/template_make_binary.cmd)
+    [`template_make_binary.cmd`](../tree/master/template_make_binary.cmd)
     as a template.
 * Setup project settings via JSON file:
   - You may use
-    [`release_setup_template.json`](../../tree/master/release_setup_template.json)
+    [`release_setup_template.json`](../tree/master/release_setup_template.json)
     as a template for your project settings. Note that it won't load as-is. You need to remove comments
     from it first.
   - Required fields to be adjusted are `PACKAGE_NAME` and `SHELL_COMPILE_BINARY_SCRIPT`. All other
@@ -34,7 +34,7 @@ As an example see [configuration for KIS](https://github.com/ihsoft/KIS/blob/mas
    successfully.
 * Setup project from the Python code:
   - Implement method `SetupBuildVariables` in module
-    [`KspReleaseBuilder.py`](../../tree/master/KspReleaseBuilder.py). This method
+    [`KspReleaseBuilder.py`](../tree/master/KspReleaseBuilder.py). This method
     must adjust fields on the provided builder instance.
   - Required fields to be adjusted are `PACKAGE_NAME` and `SHELL_COMPILE_BINARY_SCRIPT`. All other
     fields may be left unchanged, and a [standard mod](#standard-folder-structure) will be built
@@ -126,7 +126,7 @@ KspReleaseBuilder.py --version
 
 Depending on the schema version, different configuration options are available. See the help on a specific
 version below:
-* [Version 1.0](../wiki/ReleaseBuilder-Schema-1.0)
+* [Version 1.0](ReleaseBuilder-Schema-1.0)
 * [Version 1.1](../wiki/ReleaseBuilder-Schema-1.1)
 
 ## Using older versions
