@@ -78,7 +78,7 @@ to read any file above this path.
 
 Path to the mod's C# sources. This path is usually where C# project file is located.
 
-_Relative to_: [`PROJECT_ROOT`](#PROJECT_ROOT)
+_Relative to_: [`PROJECT_ROOT`](#project_root)
 
 _Default_: `Source`
 
@@ -88,7 +88,7 @@ Path where release structure will be constructed. Basically, it's just a tempora
 files are organized into the structure that is expected in the game's root. I.e. the first and the
 only folder in this path will be `GameData`.
 
-_Relative to_: [`PROJECT_ROOT`](#PROJECT_ROOT)
+_Relative to_: [`PROJECT_ROOT`](#project_root)
 
 _Default_: `Release`
 
@@ -99,7 +99,7 @@ allowed to (over)write or delete any file above this path.
 
 Path where resulted ZIP file will be stored (when requested).
 
-_Relative to_: [`PROJECT_ROOT`](#PROJECT_ROOT)
+_Relative to_: [`PROJECT_ROOT`](#project_root)
 
 _Default_: `` (empty)
 
@@ -107,7 +107,7 @@ _Default_: `` (empty)
 
 These paths are used to construct release structure. They all support _macros resolution_. Macro is a
 specially formatted string that instructs script to use value from another path or setting. E.g. string
-`test_{PROJECT_ROOT}_test` will get resolved into `test_TEST_test` given [`PROJECT_ROOT`](PROJECT_ROOT)
+`test_{PROJECT_ROOT}_test` will get resolved into `test_TEST_test` given [`PROJECT_ROOT`](#project_root)
 is set to value `TEST`.
 
 Paths allow root reference (prefix `/`). It's not actual root in the filesystem. What is "root" depends
@@ -135,9 +135,9 @@ Last number in the version (`BUILD`) is allowed to be omitted:
 When `BUILD` number is not present a different archive name is generated. When updating MiniAVC version
 file `BUILD` is assumed to be `0`.
 
-_Root_: [`PROJECT_ROOT`](#PROJECT_ROOT)
+_Root_: [`PROJECT_ROOT`](#project_root)
 
-_Relative to_: [`SOURCE`](#SOURCE)
+_Relative to_: [`SOURCE`](#source)
 
 _Default_: `Properties/AssemblyInfo.cs`
 
@@ -145,9 +145,9 @@ _Default_: `Properties/AssemblyInfo.cs`
 
 Path to the release's binary. If it doesn't exist then script fails.
 
-_Root_: [`PROJECT_ROOT`](#PROJECT_ROOT)
+_Root_: [`PROJECT_ROOT`](#project_root)
 
-_Relative to_: [`SOURCE`](#SOURCE)
+_Relative to_: [`SOURCE`](#source)
 
 _Default_: `bin/Release/{PACKAGE_NAME}.dll`
 
@@ -157,9 +157,9 @@ Version file to be updated during the build. File format is equivalent to MiniAV
 [definition](http://ksp.cybutek.net/miniavc/Documents/README.htm). This path can be set to empty string
 to indicate that no version update is needed.
 
-_Root_: [`PROJECT_ROOT`](#PROJECT_ROOT)
+_Root_: [`PROJECT_ROOT`](#project_root)
 
-_Relative to_: [`SOURCE`](#SOURCE)
+_Relative to_: [`SOURCE`](#source)
 
 _Default_: `/{PACKAGE_NAME}.version`
 
@@ -196,9 +196,9 @@ Patterns follow Python `glob.glob` [path patterns](https://docs.python.org/2/lib
 syntax. If pattern hits a folder then the entire folder will be copied into the release folder. If it's
 just one file then only this file is copied.
 
-_Root_: `{PROJECT_ROOT}`
+_Root_: [`PROJECT_ROOT`](#project_root)
 
-_Relative to_: `{SOURCE}`
+_Relative to_: [`SOURCE`](#source)
 
 #### Caveats
 
