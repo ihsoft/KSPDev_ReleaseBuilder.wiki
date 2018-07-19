@@ -97,3 +97,6 @@ For more details and examples see the
 Also, see
 [the proposed template](https://github.com/ihsoft/KSPDev_ReleaseBuilder/blob/master/template_publish_github.cmd)
 for this script.
+
+The suggested way of using this script is creating a _DRAFT_ release. It allows you to finalize all
+the release specific file commits before actually close the branch.
