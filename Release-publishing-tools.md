@@ -104,8 +104,8 @@ the release specific file commits before actually close the branch.
 ## CurseForge
 
 This script publishes the release to the designated `CurseForge` project for the selected KSP versions.
-CurseForge allows assigning a mod to the multiple KPS versions, so you can provide a _RegExp_ that
-matches multiple of them.
+CurseForge allows assigning a mod to the multiple KSP versions, so you can provide a _RegExp_ that
+matches multiple of them (_hint_: consider using "latest_all_builds").
 
 ```
 usage: PublishCurseForge.py [-h] --project <project ID> --token <API token>
@@ -158,3 +158,57 @@ for this script.
 _NOTE_, that the published version becomes active immediately. However, it will take some time for
 the CurseForge engine to check and approve it. So there will be some delay between executing this
 script and the mod version to be actually available to the world.
+
+## Spacedock
+
+This script publishes the release to the designated `Spacedock` mod for the selected KSP version.
+Spacedock allows assigning a mod to the exactly one version of KSP, so your _RegExp_ has to be very
+specific. However, for most of cases, the value "latest" does the trick.
+
+```
+usage: PublishSpacedock.py [-h] --project <project ID> --changelog <file path>
+                           --archive <file path>
+                           [--ksp_version <"latest" | regexp>]
+                           [--changelog_breaker <regexp>]
+                           [--tag_extract <regexp>] [--login <SD login>]
+                           [--pass <SD password>]
+
+Publishes the release to a Spacedock mod.
+
+optional arguments:
+  -h, --help            show this help message and exit
+  --project <project ID>
+                        the ID of the project to publish to. To get it, go to
+                        the mod overview on Spacedock and extract the number
+                        from the URL: /mod/<project ID>/...
+  --changelog <file path>
+                        the file to get the release description from. The top
+                        lines till the first empty line are taken. The
+                        description is expected to use the 'markdown' syntax.
+  --archive <file path>
+                        the archive file to publish.
+  --ksp_version <"latest" | regexp>
+                        the RegExp pattern to match the target KSP version. If
+                        set to the keyword "latest", then the script will use
+                        the maximum version, known to Spacedock. [Default:
+                        latest]
+  --changelog_breaker <regexp>
+                        the RegExp to detect the end of the release
+                        description in the CHANGELOG. This expression is
+                        applied per the file line. [Default: ^\s*$]
+  --tag_extract <regexp>
+                        the RegExp to extract the version tag from the archive
+                        name. [Default: .+?_v(.+?)\.zip]
+  --login <SD login>    the login for the Spacedock account. If not set, then
+                        it will be asked in the command line.
+  --pass <SD password>  the password for the Spacedock account. If not set,
+                        then it will be asked in the command line.
+```
+
+For more details and examples see the
+[script docstring](https://github.com/ihsoft/KSPDev_ReleaseBuilder/blob/master/PublishSpacedock.py).
+Also, see
+[the proposed template](https://github.com/ihsoft/KSPDev_ReleaseBuilder/blob/master/template_publish_spacedock.cmd)
+for this script.
+
+_NOTE_, that the new version becomes visible to the world _immediately_, and all the followers get notified.
