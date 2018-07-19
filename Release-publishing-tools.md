@@ -101,7 +101,7 @@ for this script.
 The suggested way of using this script is creating a _DRAFT_ release. It allows you to finalize all
 the release specific file commits before actually close the branch.
 
-# CurseForge
+## CurseForge
 
 This script publishes the release to the designated `CurseForge` project for the selected KSP versions.
 CurseForge allows assigning a mod to the multiple KPS versions, so you can provide a _RegExp_ that
