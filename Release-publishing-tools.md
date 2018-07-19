@@ -38,7 +38,7 @@ All the scripts have four common flags:
 * `--archive`. The file name of the release archive. In most cases it's a `ZIP` archive. If you
   use the [[Release builder script]] to make the releases, then it's _always_ a `ZIP` archive.
 * `--tag_extract`. The _RegExp_ to extract the versions information from the release archive name.
-  Almost any publishing script wants to know which version it pushes to the site, the extracted
+  Almost any publishing script wants to know which version it pushes to the site. The extracted
   value is the identifier of the version.
 
   Each script has a default value, but the exact extraction expression depends on the target site.
