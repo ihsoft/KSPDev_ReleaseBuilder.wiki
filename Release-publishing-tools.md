@@ -100,3 +100,61 @@ for this script.
 
 The suggested way of using this script is creating a _DRAFT_ release. It allows you to finalize all
 the release specific file commits before actually close the branch.
+
+# CurseForge
+
+This script publishes the release to the designated `CurseForge` project for the selected KSP versions.
+CurseForge allows assigning a mod to the multiple KPS versions, so you can provide a _RegExp_ that
+matches multiple of them.
+
+```
+usage: PublishCurseForge.py [-h] --project <project ID> --token <API token>
+                            --changelog <file path> --archive <file path>
+                            [--title <pattern>]
+                            [--versions <"latest" | "latest_all_builds" | regexp>]
+                            [--changelog_breaker <regexp>]
+                            [--tag_extract <regexp>]
+
+Publishes the release to a Kerbal CurseForge project.
+
+optional arguments:
+  -h, --help            show this help message and exit
+  --project <project ID>
+                        the ID of the project to publish to. To get it, go to
+                        the project overview on CurseForge.
+  --token <API token>   the token to authorize in API. To obtain this token go
+                        to the mod's profile on Forge, choose:
+                        "Account/Preferences/My API Tokens"
+  --changelog <file path>
+                        the file to get the release description from. The top
+                        lines till the first empty line are taken. The
+                        description is expected to use the 'markdown' syntax.
+  --archive <file path>
+                        the archive file to publish.
+  --title <pattern>     the pattern to build the release name. Use placeholder
+                        {tag} for the version tag. If omitted, then the file
+                        name is used as the one. Example: "NewName_{tag}".
+  --versions <"latest" | "latest_all_builds" | regexp>
+                        the pattern to match the target KSP versions. If
+                        "latest" is specified, then a single version is used -
+                        the most recent one. If "latest_all_builds" is
+                        specified, then all builds of the latest version are
+                        used (e.g. "1.4.*"). [Default: latest_all_builds]
+  --changelog_breaker <regexp>
+                        the RegExp to detect the end of the release
+                        description in the CHANGELOG. This expression is
+                        applied per the file line. [Default: ^\s*$]
+  --tag_extract <regexp>
+                        the RegExp to extract the version tag from the archive
+                        name. [Default: .+?_(v.+?)\.zip]
+```
+
+For more details and examples see the
+[script docstring](https://github.com/ihsoft/KSPDev_ReleaseBuilder/blob/master/PublishCurseForge.py).
+Also, see
+[the proposed template](https://github.com/ihsoft/KSPDev_ReleaseBuilder/blob/master/template_publish_curseforge.cmd)
+for this script.
+
+_NOTE_, that the published version becomes active immediately. However, it will take some time for
+the CurseForge engine to check and approve it. So there will be some delay between executing this
+script and the mod version to be actually available to the world.
