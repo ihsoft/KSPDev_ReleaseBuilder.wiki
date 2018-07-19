@@ -7,12 +7,12 @@ become boring and error prone.
 All the scripts follow the same paradigm:
 * The mod version release description is extracted from a `CHANGELOG.md` file. The top block of
   the consecutive lines is assumed to be the description of the latest release (the changelog
-  files usually host description for many versions). When the changelog has a custom format, the
+  files usually host descriptions for many versions). When the changelog has a custom format, the
   scripts can be adjusted to use a custom block breaker.
 * The version number or tag (depends on the target site) is extracted from the release archive
   filename. If you've used [[Release builder script]], then the version is already in the name,
   and it matches the default pattern in the publishing script. You can provide your own
-  extraction RegExp, though.
+  extraction _RegExp_, though.
 * Each script handles as much of the site specific details as possible. There are things you need
   to set only once and never get back to it:
   * The project identifiers that uniquely define your project on the site. This may also include
