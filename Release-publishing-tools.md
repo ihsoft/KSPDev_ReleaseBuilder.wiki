@@ -18,7 +18,7 @@ All the scripts follow the same paradigm:
   * The project identifiers that uniquely define your project on the site. This may also include
     extra site specific properties.
   * The authorization credentials. **NEVER** commit them to GitHub!!!
-  * The naming pattern and the version tag extraction RegExp.
+  * The naming pattern and the version tag extraction _RegExp_.
   * The `CHANGELOG.md` location. This file is the source of the release description.
 * The only thing that you need to change on every release is the name of the release archive.
 * The behavior of the scripts is determined via the command line flags, but you can pass them via
