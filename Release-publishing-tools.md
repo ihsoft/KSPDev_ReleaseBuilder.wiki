@@ -26,3 +26,20 @@ All the scripts follow the same paradigm:
     ```
     publish_script.py @args_file.txt
     ```
+
+# Publishing scripts
+
+All the scripts have four key flags:
+* `--changelog`. The path to file with the latest changes to the mod.
+* `--changelog_breaker`. The _RegExp_ to find the breaker point in the changelog. Every version of
+  the mod is expected to use this separator to distinguish the versions.
+
+  By default this flag is set to _RegExp_ `r'^\s*$'` which captures an empty line.
+* `--archive`. The file name of the release archive. In most cases it's a `ZIP` archive. If you
+  use the [[Release builder script]] to make the releases, then it's _always_ a `ZIP` archive.
+* `--tag_extract`. The _RegExp_ to extract the versions information from the release archive name.
+  Almost any publishing script wants to know which version it pushes to the site, the extracted
+  value is the identifier of the version.
+
+  Each script has a default value, but the exact extraction expression depends on the target site.
+  Execute the script with `-h` argument to see the flags and their default values.
