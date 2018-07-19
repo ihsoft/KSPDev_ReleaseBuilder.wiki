@@ -48,3 +48,52 @@ Also, all the scripts need to authorize the call. It's very site dependent. Some
 _authorization token_, which needs to be created prior to the script execution. The other sites
 require to provide the actual user/password credentials. Read carefully thru the publishing script
 docstring, it has the examples.
+
+## GitHub
+
+All the mods are expected to be hosted publicly, which almost always means GitHub. However, not all
+authors choose to publish the releases there (which is totally fine!). This script is intended for
+those, who _does_ want publishing the mod releases on GitHub.
+
+```
+usage: PublishGitHub.py [-h] --user <GitHub user> --repo <GitHub repo> --token
+                        <Personal Access Token> --changelog <file path>
+                        --archive <file path> [--tag_extract <regexp>]
+                        [--changelog_breaker <regexp>] [--title <pattern>]
+                        [--as_draft]
+
+Publishes the release to a GitHub repository.
+
+optional arguments:
+  -h, --help            show this help message and exit
+  --user <GitHub user>  the user name on GitHub
+  --repo <GitHub repo>  the repository name on GitHub
+  --token <Personal Access Token>
+                        the token to authorize in API. To obtain this token go
+                        to the repository on GitHub, choose:
+                        "Settings/Developer settings/Personal access tokens".
+                        Generate a token with permision "repo".
+  --changelog <file path>
+                        the file to get the release description from. The top
+                        lines till the first empty line are taken. The
+                        description is expected to use the 'markdown' syntax.
+  --archive <file path>
+                        the archive file to publish.
+  --tag_extract <regexp>
+                        the RegExp to extract the version tag from the archive
+                        name. [Default: .+?_v(.+?)\.zip]
+  --changelog_breaker <regexp>
+                        the RegExp to detect the end of the release
+                        description in the CHANGELOG. This expression is
+                        applied per the file line. [Default: ^\s*$]
+  --title <pattern>     the pattern to build the release name. Use placeholder
+                        {tag} for the version tag. If omitted, then the file
+                        name is used as the one. Example: "NewName_{tag}".
+  --as_draft            forces the created release to be draft
+```
+
+For more details and examples see the
+[script docstring](https://github.com/ihsoft/KSPDev_ReleaseBuilder/blob/master/PublishGitHub.py).
+Also, see
+[the proposed template](https://github.com/ihsoft/KSPDev_ReleaseBuilder/blob/master/template_publish_github.cmd)
+for this script.
