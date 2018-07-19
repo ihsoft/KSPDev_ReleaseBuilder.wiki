@@ -29,7 +29,7 @@ All the scripts follow the same paradigm:
 
 # Publishing scripts
 
-All the scripts have four key flags:
+All the scripts have four common flags:
 * `--changelog`. The path to file with the latest changes to the mod.
 * `--changelog_breaker`. The _RegExp_ to find the breaker point in the changelog. Every version of
   the mod is expected to use this separator to distinguish the versions.
