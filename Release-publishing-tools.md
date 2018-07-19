@@ -43,3 +43,8 @@ All the scripts have four key flags:
 
   Each script has a default value, but the exact extraction expression depends on the target site.
   Execute the script with `-h` argument to see the flags and their default values.
+
+Also, all the scripts need to authorize the call. It's very site dependent. Some sites require an
+_authorization token_, which needs to be created prior to the script execution. The other sites
+require to provide the actual user/password credentials. Read carefully thru the publishing script
+docstring, it has the examples.
